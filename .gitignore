@@ -1,0 +1,7 @@
+datos/*
+!datos/LEEME.md
+*.csv
+!resultados/*.csv
+.env
+__pycache__/
+salida/
