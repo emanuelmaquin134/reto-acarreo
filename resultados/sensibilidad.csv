@@ -1,0 +1,73 @@
+variante,medida,tramo,n,efecto,bajo,alto
+base,combustible,cargado,3795,1.7563,1.1645,2.3481
+base,combustible,vacío,3614,-0.3424,-0.8965,0.2118
+base,velocidad,cargado,5772,-1.4147,-1.834,-0.9954
+base,velocidad,vacío,5513,-0.2354,-0.7601,0.2892
+sin recortar extremos,combustible,cargado,4235,1.1287,-0.3809,2.6383
+sin recortar extremos,combustible,vacío,4291,2.9196,-2.0286,7.8678
+sin recortar extremos,velocidad,cargado,5790,-1.4126,-1.8285,-0.9967
+sin recortar extremos,velocidad,vacío,5820,-0.3345,-0.9823,0.3133
+recorte más fuerte,combustible,cargado,3613,1.2193,0.7168,1.7217
+recorte más fuerte,combustible,vacío,3221,-0.3493,-0.7464,0.0478
+recorte más fuerte,velocidad,cargado,5663,-1.421,-1.8183,-1.0237
+recorte más fuerte,velocidad,vacío,4950,0.0405,-0.3826,0.4636
+en logaritmo,combustible,cargado,3795,1.9134,1.2903,2.5365
+en logaritmo,combustible,vacío,3614,-0.4417,-0.9717,0.0883
+en logaritmo,velocidad,cargado,5772,-1.3578,-1.7811,-0.9345
+en logaritmo,velocidad,vacío,5513,-0.2743,-0.8268,0.2782
+sin controlar distancia ni desnivel,combustible,cargado,3795,1.9972,1.3171,2.6774
+sin controlar distancia ni desnivel,combustible,vacío,3614,-0.7557,-1.6516,0.1402
+sin controlar distancia ni desnivel,velocidad,cargado,5772,-1.4925,-1.9261,-1.0589
+sin controlar distancia ni desnivel,velocidad,vacío,5513,0.0272,-0.5273,0.5816
+30 registros o más por tramo,combustible,cargado,3247,1.4691,0.9005,2.0377
+30 registros o más por tramo,combustible,vacío,2961,-0.3042,-0.8993,0.291
+30 registros o más por tramo,velocidad,cargado,5052,-1.3763,-1.7977,-0.955
+30 registros o más por tramo,velocidad,vacío,4631,-0.4227,-1.0225,0.1771
+comparando dentro del mismo día,combustible,cargado,3795,1.9541,1.3812,2.527
+comparando dentro del mismo día,combustible,vacío,3614,-0.3541,-0.9088,0.2005
+comparando dentro del mismo día,velocidad,cargado,5772,-1.3617,-1.7921,-0.9313
+comparando dentro del mismo día,velocidad,vacío,5513,-0.1605,-0.6755,0.3546
+comparando dentro del mismo operador,combustible,cargado,3792,2.0014,1.4917,2.511
+comparando dentro del mismo operador,combustible,vacío,3611,-0.0866,-0.6302,0.457
+comparando dentro del mismo operador,velocidad,cargado,5769,-1.6388,-1.9604,-1.3171
+comparando dentro del mismo operador,velocidad,vacío,5510,-0.3595,-0.826,0.1071
+solo cargas de 200 t o más,combustible,cargado,3747,1.9876,1.3439,2.6312
+solo cargas de 200 t o más,combustible,vacío,3579,-0.2729,-0.8733,0.3275
+solo cargas de 200 t o más,velocidad,cargado,5673,-1.4292,-1.865,-0.9933
+solo cargas de 200 t o más,velocidad,vacío,5425,-0.2196,-0.7933,0.3541
+solo CA01 y CA24 (contador sin saltos),combustible,cargado,2122,1.7958,1.0415,2.5501
+solo CA01 y CA24 (contador sin saltos),combustible,vacío,1995,-0.1238,-0.6548,0.4072
+solo CA01 y CA24 (contador sin saltos),velocidad,cargado,2155,-0.992,-1.7063,-0.2776
+solo CA01 y CA24 (contador sin saltos),velocidad,vacío,2108,0.0916,-0.6056,0.7888
+sin FR01,combustible,cargado,3660,1.9875,1.3139,2.6611
+sin FR01,combustible,vacío,3493,-0.3763,-1.0076,0.2551
+sin FR01,velocidad,cargado,5548,-1.501,-1.9519,-1.0501
+sin FR01,velocidad,vacío,5307,-0.2183,-0.8185,0.382
+solo FR01,combustible,cargado,135,0.8619,-0.0405,1.7643
+solo FR01,combustible,vacío,121,0.0052,-0.6893,0.6996
+solo FR01,velocidad,cargado,224,-0.9507,-2.1819,0.2805
+solo FR01,velocidad,vacío,206,-0.2249,-1.4194,0.9696
+sin CA01,combustible,cargado,2734,2.2034,1.4529,2.9538
+sin CA01,combustible,vacío,2619,-0.3449,-1.0837,0.3938
+sin CA01,velocidad,cargado,4699,-1.5471,-2.0177,-1.0765
+sin CA01,velocidad,vacío,4442,-0.3693,-1.0073,0.2686
+sin CA03,combustible,cargado,3505,1.7197,1.111,2.3284
+sin CA03,combustible,vacío,3302,-0.3632,-0.9087,0.1822
+sin CA03,velocidad,cargado,5481,-1.4533,-1.8765,-1.0302
+sin CA03,velocidad,vacío,5216,-0.2833,-0.8189,0.2523
+sin CA04,combustible,cargado,3297,1.7862,1.1575,2.4149
+sin CA04,combustible,vacío,3140,-0.2957,-0.9061,0.3148
+sin CA04,velocidad,cargado,4386,-1.5398,-2.0453,-1.0343
+sin CA04,velocidad,vacío,4175,-0.2569,-0.8711,0.3573
+sin CA13,combustible,cargado,3448,1.7777,1.1315,2.4239
+sin CA13,combustible,vacío,3287,-0.304,-0.8707,0.2626
+sin CA13,velocidad,cargado,4771,-1.1285,-1.5769,-0.6802
+sin CA13,velocidad,vacío,4590,-0.2063,-0.7668,0.3542
+sin CA23,combustible,cargado,3257,1.7645,1.1536,2.3754
+sin CA23,combustible,vacío,3108,-0.2572,-0.7908,0.2765
+sin CA23,velocidad,cargado,4833,-1.3424,-1.8135,-0.8714
+sin CA23,velocidad,vacío,4666,-0.0355,-0.5718,0.5009
+sin CA24,combustible,cargado,2734,1.3464,0.7092,1.9836
+sin CA24,combustible,vacío,2614,-0.5395,-1.2189,0.14
+sin CA24,velocidad,cargado,4690,-1.4786,-1.9211,-1.0361
+sin CA24,velocidad,vacío,4476,-0.2567,-0.8341,0.3207

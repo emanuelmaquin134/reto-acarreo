@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El peso al revés</title>
+<meta name="description" content="Cuanto más carga el camión, menos peso queda registrado. Hallazgo con un mes de datos de 6 camiones de acarreo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="El peso al revés">
+<meta property="og:description" content="Cuanto más carga el camión, menos peso queda registrado.">
+<meta property="og:image" content="https://emanuelmaquin134.github.io/reto-acarreo/tarjeta.png">
+<style>
+:root{color-scheme:light;--fondo:#fff;--banda:#f5f5f3;--tinta:#191919;--tinta2:#5f5f5f;--linea:#dededb;--reg:#257de0;--real:#f47230;--neutro:#8a8a86}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--fondo:#191919;--banda:#222221;--tinta:#efefef;--tinta2:#a8a8a8;--linea:#3a3a38;--reg:#338ced;--real:#e76624;--neutro:#8f8f8b}}
+:root[data-theme="dark"]{color-scheme:dark;--fondo:#191919;--banda:#222221;--tinta:#efefef;--tinta2:#a8a8a8;--linea:#3a3a38;--reg:#338ced;--real:#e76624;--neutro:#8f8f8b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:56px 24px 72px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;max-width:17ch;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.012em;margin:0 0 10px;max-width:30ch;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+.entrada{font-size:20px;color:var(--tinta2);max-width:60ch}
+section{margin-top:72px}
+code{font:.92em ui-monospace,Consolas,monospace;background:var(--banda);padding:1px 5px;border-radius:4px}
+.demo{margin-top:36px;background:var(--banda);border-radius:14px;padding:26px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+.demo svg{display:block;width:100%;height:auto}
+.lecturas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 18px}
+.lecturas span{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--tinta2)}
+.lecturas b{display:block;font-size:34px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+i.p{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+label{font-size:15px;font-weight:600;display:block}
+input[type=range]{width:100%;height:32px;accent-color:var(--real);margin:4px 0 0}
+.graf{position:relative;margin-top:22px}
+.graf svg{display:block;width:100%;overflow:visible}
+.graf text{font:13px system-ui,sans-serif;fill:var(--tinta2)}
+.graf text.f{fill:var(--tinta);font-weight:600}
+.graf text.h{paint-order:stroke;stroke:var(--fondo);stroke-width:6px;stroke-linejoin:round}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--tinta2);margin-top:18px}
+.leyenda span{display:flex;align-items:center;gap:7px}
+.tip{position:absolute;pointer-events:none;background:var(--tinta);color:var(--fondo);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:7px;opacity:0;transition:opacity .1s;white-space:nowrap;z-index:2}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.dos h3{font-size:16px;margin:18px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:13px;color:var(--tinta2);font-weight:600}
+td.n,th.n{text-align:right;padding-right:20px}
+.ancho{overflow-x:auto}
+.hip td:first-child{font-weight:600}.hip td:last-child{white-space:nowrap;color:var(--tinta2)}.hip .si td:last-child{color:var(--tinta);font-weight:600}
+.nota{font-size:14px;color:var(--tinta2);margin-top:12px}
+h2 code{font-size:.86em}
+details{margin-top:16px;font-size:15px}summary{cursor:pointer;color:var(--tinta2);padding:6px 0}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:26px 0 6px}
+.cifras b{display:block;font-size:36px;line-height:1.1;letter-spacing:-.02em}
+.cifras span{font-size:15px;color:var(--tinta2);display:block;margin-top:6px}
+ul{padding-left:20px;max-width:66ch;margin:0}li{margin-bottom:9px}
+footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--linea);font-size:14px;color:var(--tinta2)}
+:focus-visible{outline:2px solid var(--reg);outline-offset:3px;border-radius:4px}
+@media(max-width:1000px){.cifras{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.acc tr:first-child{display:none}.acc td{display:block;border:0;padding:2px 0}.acc tr{display:block;padding:12px 0;border-bottom:1px solid var(--linea)}.acc td:first-child{font-weight:600}.acc td:last-child{color:var(--tinta2);font-size:14px}main{padding:36px 18px 56px}.demo,.dos{grid-template-columns:1fr}.demo{padding:18px}.cifras{grid-template-columns:1fr;gap:20px}section{margin-top:56px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Cuanto más carga el camión, menos peso queda registrado</h1>
+<p class="entrada">La columna <code>toneladas</code> se mueve al revés de la carga. Pasa en los 6 camiones, en las 9 palas y en los 31 días con datos. El error tapa una subcarga que la guardia puede revisar hoy. Además a la tabla le faltan %FALTAN% viajes.</p>
+
+<div class="demo">
+  <svg viewBox="0 0 420 230" role="img" aria-label="Camión de acarreo cuya carga cambia con el control">
+    <line x1="10" y1="208" x2="410" y2="208" stroke="var(--linea)" stroke-width="2"/>
+    <clipPath id="c"><rect id="corte" x="0" y="0" width="420" height="130"/></clipPath>
+    <path d="M62 104 L98 60 Q150 22 205 30 Q250 34 284 66 L292 104 Z" fill="var(--real)" clip-path="url(#c)"/>
+    <path d="M40 84 L62 138 L262 150 L300 92 L372 92 L372 80 L292 80 L262 108 L76 100 L58 78 Z" fill="var(--tinta)"/>
+    <path d="M276 152 L276 120 L312 104 L362 104 L362 140 L392 148 L392 178 L120 178 L120 152 Z" fill="var(--tinta2)"/>
+    <rect x="322" y="110" width="32" height="24" rx="3" fill="var(--banda)"/>
+    <g fill="var(--tinta)"><circle cx="134" cy="172" r="36"/><circle cx="334" cy="172" r="36"/></g>
+    <g fill="var(--banda)"><circle cx="134" cy="172" r="14"/><circle cx="334" cy="172" r="14"/></g>
+  </svg>
+  <div>
+    <label for="r">Mueve la carga real del camión</label>
+    <input id="r" type="range" min="161" max="263" value="200" step="1">
+    <div class="lecturas">
+      <div><span><i class="p" style="background:var(--real)"></i>Carga real</span><b id="vr"></b></div>
+      <div><span><i class="p" style="background:var(--reg)"></i>Queda anotado</span><b id="vt"></b></div>
+    </div>
+    <p id="frase" style="margin:0;font-size:15px;color:var(--tinta2)"></p>
+  </div>
+</div>
+
+<section>
+<h2>La línea debería subir y baja</h2>
+<p>Cada punto agrupa los viajes con una carga real parecida. Si <code>toneladas</code> midiera la carga, los puntos seguirían la línea punteada.</p>
+<div class="graf" id="g1"></div>
+<details><summary>Ver los datos en tabla</summary><div class="ancho" id="t1"></div></details>
+</section>
+
+<section>
+<h2><code>toneladas</code> es un cálculo y no una medición</h2>
+<p>Sigue esta fórmula: <code>toneladas = 234.954 − 0.1 × peso</code>. El peso entra restando. Dos huellas lo muestran.</p>
+<p><strong>Todos los valores terminan igual.</strong> Los %NVAL% tienen un 4 en el tercer decimal. En una balanza ese dígito sería cero o cambiaría de un viaje a otro. Un 4 fijo delata una constante.</p>
+<p><strong>Solo una constante calza.</strong> Probé %NCONST% valores entre 229 y 241. Con 234.954 el peso despejado coincide hasta el decimal con <code>toneladas_reales</code> en el %EXACTA% de los viajes. La segunda mejor llega al %SEGUNDA%.</p>
+<div class="graf" id="g5"></div>
+<p class="nota">En la mitad de los viajes la diferencia es de %MED% t o menos. Lo más razonable es que la fórmula use otra toma del mismo peso.</p>
+</section>
+
+<section>
+<h2>La pala que menos carga aparece como la mejor</h2>
+<p>FR01 carga en el botadero de ripios. En <code>toneladas</code> es la primera de la lista. En carga real es la última con %FR% t por viaje.</p>
+<div class="leyenda"><span><i class="p" style="background:var(--reg)"></i>Lo que anota <code>toneladas</code></span><span><i class="p" style="background:var(--real)"></i>Carga real</span></div>
+<div class="graf" id="g2"></div>
+<details><summary>Ver los datos en tabla</summary><div class="ancho" id="t2"></div></details>
+</section>
+
+<section>
+<h2>FR01 carga de dos formas</h2>
+<p>De sus %FRN% viajes con ripio %LIV% salieron livianos con %LIVT% t en promedio. Los otros %LLE% salieron llenos con %LLET% t. En las otras ocho palas solo %OTRB% de %OTRN% viajes bajaron de 190 t.</p>
+<div class="leyenda"><span><i class="p" style="background:var(--real)"></i>A botaderos de cota 745 o más</span><span><i class="p" style="background:var(--neutro)"></i>A botaderos más bajos</span></div>
+<div class="graf" id="g6"></div>
+<p style="margin-top:18px">A los botaderos altos el %PALTO% va liviano. A los más bajos el %PBAJO%. El cambio se ve en un mismo camión durante un mismo día:</p>
+<div class="graf" id="g7"></div>
+<ul style="margin-top:22px">
+<li><strong>Va por tandas.</strong> Una tanda son los viajes seguidos de un camión al mismo botadero. De %TAN% tandas de tres viajes o más %TANP% fueron casi todas de un solo tipo. Por azar saldrían %TANA%.</li>
+<li><strong><code>toneladas</code> los premia.</strong> Los %LIV% viajes livianos figuran en el 10% más cargado. Todos.</li>
+</ul>
+<details><summary>Ver los datos en tabla</summary><div class="ancho" id="t4"></div></details>
+</section>
+
+<section>
+<h2>Lo más probable es que se cargue según el destino</h2>
+<p>Puse a prueba cuatro explicaciones para los viajes livianos.</p>
+<table class="acc hip">
+<tr><th>Explicación</th><th>Qué dicen los datos</th><th>Resultado</th></tr>
+<tr><td>Falla la balanza</td><td>En %CTRL% casos el mismo camión trabajó el mismo día con otras palas. Con ellas marcó %CTRLO% t en promedio.</td><td>Descartada</td></tr>
+<tr><td>El ripio sale de otra zona</td><td>En el día típico hay %SITIO% m entre el sitio donde cargaron los livianos y el de los llenos. Dentro de cada grupo la variación normal es de %SITION% m.</td><td>Descartada</td></tr>
+<tr><td>Un pase menos para ir más rápido</td><td>En la parada de carguío los livianos estuvieron %MINL% min y los llenos %MINF% min.</td><td>Sin respaldo</td></tr>
+<tr class="si"><td>Se carga según el destino</td><td>En %HORA% casos FR01 cargó hacia los dos tipos de botadero en la misma hora. Hacia el alto salió más liviano en %HORAL% y llevó %HORAT% t menos en promedio. Con las otras palas no ocurre: en %HORAO% casos llevó %HORAOT% t más.</td><td>La más probable</td></tr>
+</table>
+<p style="margin-top:18px">No es una regla fija: de %TALT% tandas a botaderos altos %TALTL% fueron livianas y %TALTF% llenas. Falta que la guardia confirme si hay una orden de cargar menos hacia ellos.</p>
+</section>
+
+<section>
+<h2>El motor respalda a <code>toneladas_reales</code></h2>
+<p>Comparé viajes del mismo camión con el mismo frente y la misma descarga. Con 10 t más de <code>toneladas_reales</code> el camión cargado gasta más combustible y va más lento. Cuando regresa vacío el efecto desaparece.</p>
+<div class="leyenda"><span><i class="p" style="background:var(--real)"></i>Tramo cargado</span><span><i class="p" style="background:var(--neutro)"></i>Regreso vacío</span></div>
+<div class="dos"><div><h3>Combustible por cada 10 t más</h3><div class="graf" id="g3"></div></div><div><h3>Velocidad por cada 10 t más</h3><div class="graf" id="g4"></div></div></div>
+<p class="nota">El punto es el efecto estimado y la barra su intervalo de 95%. Si la barra cruza el cero no hay evidencia suficiente.</p>
+<p>Repetí el cálculo de %VAR% formas distintas. El efecto del tramo cargado mantuvo su dirección en todas. En el regreso vacío no apareció en ninguna.</p>
+<details><summary>Ver los datos en tabla</summary><div class="ancho" id="t3"></div></details>
+</section>
+
+<section>
+<h2>Al registro también le faltan viajes</h2>
+<p>En la tabla cada viaje empieza cuando termina el anterior. Esa cadena se rompe %CORTES% veces en el mes. Con la posición de los camiones reconstruí lo que pasó en esos cortes: <strong>%FALTAN% viajes cargados que la tabla no tiene. Son unas %FALTAT% t.</strong></p>
+<p><strong>Falta una noche completa.</strong> Entre el 4 y el 5 de septiembre hay %NHORAS% horas sin un solo viaje de los 6 camiones. La telemetría los muestra trabajando. De ahí salen %FNOCHE% de los viajes que faltan.</p>
+<div class="graf" id="g8"></div>
+<p style="margin-top:22px"><strong>Falta el último viaje antes de cada parada larga.</strong> Ningún ciclo anotado pasa de 120 minutos y ningún corte dura menos. El ciclo más largo tiene %CMAX% y el corte más corto %CMIN%. Todo indica que una regla elimina los ciclos de más de dos horas. El camión que descarga y luego se detiene cae en ella y su carga desaparece. Así se perdieron los otros %FPARADA%.</p>
+<ul>
+<li><strong>La reconstrucción está medida.</strong> Cuento un viaje cuando el camión se detiene donde otros cargaron y después donde otros descargaron con 500 m o más de recorrido. La regla recupera el %RECP% de los %RECN% viajes anotados con telemetría completa. En todo el mes marca %RECX% de más.</li>
+<li><strong>Es probable que se puedan recuperar.</strong> Los números de ciclo avanzaron %NUMN% esa noche. Lo usual en ese horario son unos %NUMU%. Los viajes pueden seguir en el sistema de origen.</li>
+</ul>
+<details><summary>Ver los datos en tabla</summary><div class="ancho" id="t5"></div></details>
+</section>
+
+<section>
+<h2>Lo que cambia en los reportes</h2>
+<div class="cifras">
+<div><b>%DIF% t</b><span>de diferencia en el mes entre las dos columnas (%PCT%)</span></div>
+<div><b>%CHA% t</b><span>de esa diferencia fue a las chancadoras y afecta la conciliación con planta</span></div>
+<div><b>%LIV% viajes</b><span>livianos de FR01 figuran entre los mejores. Con la carga llena serían %EVI% viajes menos al mes</span></div>
+<div><b>%FALTAN% viajes</b><span>se hicieron y no están anotados. Son el %FALTAP% de las toneladas del mes</span></div>
+</div>
+</section>
+
+<section>
+<h2>Qué hacer y quién</h2>
+<div class="ancho"><table class="acc">
+<tr><th>Quién</th><th>Acción</th><th>Cuándo</th></tr>
+<tr><td>Sistemas de despacho</td><td>Revisar la fórmula de <code>toneladas</code>. Mientras tanto reportar con la vista <code>viajes_peso_confiable</code>.</td><td>Hoy</td></tr>
+<tr><td>Sistemas de despacho</td><td>Recuperar los %FALTAN% viajes con la lista que arma <code>src/registro.py</code>. Guardar el viaje aunque el ciclo pase de dos horas y anotar la parada aparte.</td><td>Esta semana</td></tr>
+<tr><td>Jefe de guardia</td><td>Confirmar si hay una orden de cargar menos hacia los botaderos altos. Si existe, escribirla con su límite. Si no existe, corregir el llenado con la lista de <code>viajes_por_revisar</code>.</td><td>Cada guardia</td></tr>
+<tr><td>Instrumentación</td><td>Atender los %SIN% viajes sin lectura de peso y los sensores de CA03, CA04, CA13 y CA23.</td><td>Esta semana</td></tr>
+<tr><td>Planta y geología</td><td>Contrastar una muestra de viajes con balanza para fijar la cifra oficial.</td><td>Antes del cierre de mes</td></tr>
+</table></div>
+<p style="margin-top:18px">Las dos vistas están en <code>sql/02_vistas.sql</code>. El programa <code>src/alerta.py</code> hace la misma revisión por día. Avisa mientras la columna siga invertida y cada vez que el registro se corta.</p>
+</section>
+
+<section>
+<h2>Lo que todavía no sé</h2>
+<ul>
+<li>No sé de qué sistema sale cada columna. Lo deduje de los datos. También cabe que la inversión y los viajes que faltan vengan de cómo se prepararon los datos del reto.</li>
+<li>La telemetría indica qué columna sigue a la carga. No demuestra que <code>toneladas_reales</code> sea exacta.</li>
+<li>No sé si cargar menos hacia los botaderos altos es una orden o una costumbre. También cabe que ese ripio sea distinto aunque salga del mismo sitio.</li>
+<li>Los viajes de FR01 son pocos para repetir la prueba del motor solo con ellos. Apuntan en la misma dirección sin ser concluyentes.</li>
+</ul>
+</section>
+<footer>Reto técnico de acarreo. Emanuel Maquin. Datos de un mes de 6 camiones. Solo se muestran resultados agregados.</footer>
+</main>
+<script>
+const D=/*DATOS*/;
+const $=s=>document.querySelector(s),N=(v,k=1)=>v.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k}),S=v=>(v>0?'+':v<0?'−':'')+N(Math.abs(v))+'%';
+const B=D.bandas;
+function interp(x){for(let i=1;i<B.length;i++)if(x<=B[i].real){const a=B[i-1],b=B[i];return a.reportado+(b.reportado-a.reportado)*(x-a.real)/(b.real-a.real)}return B.at(-1).reportado}
+function mover(){const x=+$('#r').value,t=interp(x);$('#vr').textContent=x+' t';$('#vt').textContent=N(t)+' t';
+ const dif=x-t;$('#frase').textContent=Math.abs(dif)<3?'Aquí las dos cifras se cruzan y el error no se nota.':dif<0?`En promedio anota ${Math.round(-dif)} t de más.`:`En promedio anota ${Math.round(dif)} t de menos.`;
+ const h=76*(x-100)/163;$('#corte').setAttribute('y',104-h);dibujar1(x,t)}
+const A={'#g1':'Toneladas anotadas según la carga real. La línea baja cuando debería subir','#g2':'Toneladas anotadas y carga real por pala','#g3':'Efecto de 10 t más en el combustible','#g4':'Efecto de 10 t más en la velocidad','#g5':'Coincidencias exactas según la constante. Solo 234.954 sobresale','#g6':'Viajes de FR01 según su carga real. Hay dos grupos separados en 190 t','#g8':'Viajes anotados y kilómetros recorridos por hora entre el 4 y el 5 de septiembre. En 13 horas no hay viajes y los camiones se mueven','#g7':'Carga media de un mismo camión en un mismo día según el botadero'};
+function lienzo(id,h){const c=$(id),w=c.clientWidth;c.innerHTML=`<svg role="group" aria-label="${A[id]}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"></svg><div class="tip"></div>`;return[c,c.firstChild,w,c.lastChild]}
+function tips(c,tip){c.querySelectorAll('[data-t]').forEach(e=>{const on=()=>{tip.innerHTML=e.dataset.t;const r=e.getBoundingClientRect(),o=c.getBoundingClientRect();let x=r.left-o.left+r.width/2-tip.offsetWidth/2;x=Math.max(0,Math.min(x,o.width-tip.offsetWidth));tip.style.left=x+'px';tip.style.top=(r.top-o.top-tip.offsetHeight-6)+'px';tip.style.opacity=1};e.onmouseenter=on;e.onfocus=on;e.onmouseleave=e.onblur=()=>tip.style.opacity=0})}
+function dibujar1(sx,sy){const[c,s,w,tip]=lienzo('#g1',380),L=44,R=w<560?16:30,T=26,H=380-48,X=v=>L+(v-155)/(270-155)*(w-L-R),Y=v=>H-(v-155)/(270-155)*(H-T);let o='';
+ for(const v of[160,180,200,220,240,260]){o+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linea)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text><text x="${X(v)}" y="${H+20}" text-anchor="middle">${v}</text>`}
+ o+=`<text x="0" y="12">Toneladas anotadas</text><text x="${w-R}" y="${H+40}" text-anchor="end">Carga real (t)</text>`;
+ o+=`<line x1="${X(157)}" y1="${Y(157)}" x2="${X(268)}" y2="${Y(268)}" stroke="var(--tinta2)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${X(245)-10}" y="${Y(250)}" text-anchor="end" class="f">Lo que debería anotar</text>`;
+ o+=`<path d="${B.map((b,i)=>(i?'L':'M')+X(b.real)+' '+Y(b.reportado)).join('')}" fill="none" stroke="var(--reg)" stroke-width="2" stroke-linejoin="round"/><text x="${X(B[0].real)}" y="${Y(B[0].reportado)-14}" class="f">Lo que anota</text>`;
+ for(const b of B)o+=`<circle cx="${X(b.real)}" cy="${Y(b.reportado)}" r="5" fill="var(--reg)" stroke="var(--fondo)" stroke-width="2"/><circle tabindex="0" cx="${X(b.real)}" cy="${Y(b.reportado)}" r="13" fill="transparent" data-t="Carga real: ${N(b.real)} t<br>Anota: ${N(b.reportado)} t<br>${N(b.viajes,0)} viajes"/>`;
+ o+=`<line x1="${X(sx)}" x2="${X(sx)}" y1="${Y(sx)}" y2="${Y(sy)}" stroke="var(--real)" stroke-width="2"/><circle cx="${X(sx)}" cy="${Y(sx)}" r="6" fill="var(--real)" stroke="var(--fondo)" stroke-width="2"/>`;
+ s.innerHTML=o;tips(c,tip)}
+function dibujar2(){const P=[...D.palas].sort((a,b)=>b.reportado-a.reportado),[c,s,w,tip]=lienzo('#g2',P.length*36+40),L=58,R=44,X=v=>L+(v-195)/(245-195)*(w-L-R),H=P.length*36;let o='';
+ for(const v of[200,210,220,230,240])o+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H}" stroke="var(--linea)"/><text x="${X(v)}" y="${H+20}" text-anchor="middle">${v} t</text>`;
+ P.forEach((p,i)=>{const y=i*36+18,e=p.pala=='FR01';o+=`<text x="0" y="${y+5}" ${e?'class="f"':''}>${p.pala}</text><line x1="${X(p.reportado)}" x2="${X(p.real)}" y1="${y}" y2="${y}" stroke="var(--neutro)" stroke-width="2"/><circle cx="${X(p.reportado)}" cy="${y}" r="6" fill="var(--reg)" stroke="var(--fondo)" stroke-width="2"/><circle cx="${X(p.real)}" cy="${y}" r="6" fill="var(--real)" stroke="var(--fondo)" stroke-width="2"/>`;
+ if(e)o+=`<text class="f" x="${X(p.real)-12}" y="${y+5}" text-anchor="end">${w>600?N(p.real):''}</text><text class="f" x="${X(p.reportado)+12}" y="${y+5}">${N(p.reportado)}</text>`;
+ o+=`<rect tabindex="0" x="0" y="${y-18}" width="${w}" height="36" fill="transparent" data-t="${p.pala}: ${N(p.viajes,0)} viajes<br>Anota: ${N(p.reportado)} t<br>Carga real: ${N(p.real)} t"/>`});s.innerHTML=o;tips(c,tip)}
+function bosque(id,medida){const K=['Todos','CA01','CA03','CA04','CA13','CA23','CA24'],F=44,[c,s,w,tip]=lienzo(id,K.length*F+30),L=52,R=8,X=v=>L+(v+5)/10*(w-L-R),H=K.length*F;let o='';
+ for(const v of[-4,-2,0,2,4])o+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H}" stroke="${v?'var(--linea)':'var(--tinta2)'}"/><text x="${X(v)}" y="${H+20}" text-anchor="middle">${v>0?'+':v<0?'−':''}${Math.abs(v)}%</text>`;
+ K.forEach((k,i)=>{o+=`<text x="0" y="${i*F+26}" ${i?'':'class="f"'}>${k}</text>`;['cargado','vacío'].forEach((t,j)=>{const f=D.prueba.find(p=>p.medida==medida&&p.tramo==t&&p.camion==k),y=i*F+14+j*15,col=j?'var(--neutro)':'var(--real)';
+ o+=`<line x1="${X(Math.max(-5,f.bajo))}" x2="${X(Math.min(5,f.alto))}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><circle cx="${X(f.efecto)}" cy="${y}" r="${i?4.5:6}" fill="${col}" stroke="var(--fondo)" stroke-width="2"/><rect tabindex="0" x="${L}" y="${y-7}" width="${w-L}" height="14" fill="transparent" data-t="${k}, ${t}<br>${S(f.efecto)} (de ${S(f.bajo)} a ${S(f.alto)})<br>${N(f.n,0)} viajes"/>`})});s.innerHTML=o;tips(c,tip)}
+function pico(){const[c,s,w,tip]=lienzo('#g5',250),Q=D.barrido,L=44,Rr=10,T=14,H=200,X=v=>L+(v-Q.desde)/12*(w-L-Rr),Y=v=>H-v/15*(H-T);let o='';
+ for(const v of[0,5,10,15])o+=`<line x1="${L}" x2="${w-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linea)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
+ for(const v of[230,232,234,236,238,240])o+=`<text x="${X(v)}" y="${H+20}" text-anchor="middle">${v}</text>`;
+ o+=`<text x="${w-Rr}" y="${H+42}" text-anchor="end">Constante probada</text>`;
+ const k=Q.y.indexOf(Math.max(...Q.y)),px=X(Q.desde+k/100);
+ o+=`<path d="${Q.y.map((y,i)=>i==k?'':(i&&i!=k+1?'L':'M')+X(Q.desde+i/100).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="var(--neutro)" stroke-width="1"/><line x1="${px}" x2="${px}" y1="${Y(0)}" y2="${Y(Q.y[k])}" stroke="var(--reg)" stroke-width="2"/><circle cx="${px}" cy="${Y(Q.y[k])}" r="5" fill="var(--reg)" stroke="var(--fondo)" stroke-width="2"/><text class="f" x="${px+12}" y="${Y(Q.y[k])+5}">${w>560?'234.954 calza en el ':'234.954: '}${N(Q.y[k])}%</text><text x="${X(237)}" y="${Y(1.4)}" text-anchor="middle">${w>560?'Las demás no pasan de '+N(Q.segunda)+'%':''}</text><rect tabindex="0" x="${px-14}" y="${T-8}" width="28" height="${H-T+8}" fill="transparent" data-t="Constante 234.954<br>${N(Q.y[k])}% de coincidencias exactas"/>`;
+ s.innerHTML=o;tips(c,tip)}
+function histo(){const G=D.histo,[c,s,w,tip]=lienzo('#g6',290),L=30,T=34,H=240,bw=(w-L)/G.length,an=Math.min(24,bw-2),Y=v=>H-v/80*(H-T);let o='<text x="0" y="12">Viajes</text>';
+ for(const v of[0,20,40,60,80])o+=`<line x1="${L}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linea)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ const tapa=(x,y0,y1,col)=>{const r=Math.min(4,y0-y1);return`<path d="M${x} ${y0}V${y1+r}a${r} ${r} 0 0 1 ${r} ${-r}H${x+an-r}a${r} ${r} 0 0 1 ${r} ${r}V${y0}Z" fill="${col}"/>`};
+ G.forEach((g,i)=>{const x=L+i*bw+(bw-an)/2,a=Y(g.alto),b=Y(g.alto+g.bajo);o+=`<rect x="${x}" y="${a}" width="${an}" height="${Y(0)-a}" fill="var(--real)"/>`+(g.bajo?tapa(x,a-(a-b>4?2:0),b,'var(--neutro)'):'');
+  if(i&&(w>560||i%2))o+=`<text x="${L+i*bw}" y="${H+20}" text-anchor="middle">${g.desde}</text>`});
+ const k=L+G.findIndex(g=>g.desde==190)*bw;
+ o+=`<line x1="${k}" x2="${k}" y1="${T-6}" y2="${H}" stroke="var(--tinta2)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${w}" y="${H+42}" text-anchor="end">Carga real (t)</text><text class="f h" x="${k-10}" y="${T-12}" text-anchor="end">${D.liv} livianos</text><text class="f h" x="${k+10}" y="${T-12}">${D.lle} llenos</text>`;
+ G.forEach((g,i)=>o+=`<rect tabindex="0" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T}" fill="transparent" data-t="${i?g.desde+' a '+(g.desde+10):'Menos de 120'} t<br>A cota 745 o más: ${g.alto} viajes<br>A más bajos: ${g.bajo} viajes"/>`);
+ s.innerHTML=o;tips(c,tip)}
+function undia(){const G=D.undia,F=58,[c,s,w,tip]=lienzo('#g7',G.length*F+26),Rr=54,X=v=>v/250*(w-Rr),H=G.length*F,Y=i=>i*F+22;let o='';
+ G.forEach((g,i)=>{const x=X(g.carga);o+=`<path d="M0 ${Y(i)}H${x-4}a4 4 0 0 1 4 4V${Y(i)+16}a4 4 0 0 1 -4 4H0Z" fill="${g.alto?'var(--real)':'var(--neutro)'}"/>`});
+ o+=`<line x1="${X(190)}" x2="${X(190)}" y1="0" y2="${H}" stroke="var(--tinta2)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${X(190)}" y="${H+18}" text-anchor="middle">Umbral de la alerta: 190 t</text>`;
+ G.forEach((g,i)=>o+=`<text x="0" y="${Y(i)-7}" class="h${g.alto?' f':''}">${g.nombre}</text><text class="f h" x="${X(g.carga)+8}" y="${Y(i)+15}">${N(g.carga,0)} t</text><rect tabindex="0" x="0" y="${i*F}" width="${w}" height="${F}" fill="transparent" data-t="${g.nombre}<br>Carga media: ${N(g.carga)} t"/>`);s.innerHTML=o;tips(c,tip)}
+function noche(){const G=D.noche,[c,s,w,tip]=lienzo('#g8',318),L=30,bw=(w-L)/G.length,an=Math.max(3,Math.min(20,bw-2)),n=G.filter(g=>!g.v).length,a=G.findIndex(g=>!g.v),m=L+(a+n/2)*bw;
+ const P=[{k:'v',T:30,H:126,m:15,g:[0,5,10,15],n:'Viajes anotados por hora',c:'var(--reg)'},{k:'km',T:176,H:276,m:100,g:[0,40,80],n:'Kilómetros recorridos por hora',c:'var(--real)'}];
+ let o=`<rect x="${L+a*bw}" y="${P[0].T}" width="${n*bw}" height="${P[1].H-P[0].T}" fill="var(--banda)"/>`;
+ for(const q of P){const Y=v=>q.H-v/q.m*(q.H-q.T);o+=`<text x="0" y="${q.T-14}">${q.n}</text>`;
+  for(const v of q.g)o+=`<line x1="${L}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linea)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  G.forEach((g,i)=>{const h=q.H-Y(g[q.k]),r=Math.min(3,h,an/2),x=L+i*bw+(bw-an)/2;if(h)o+=`<path d="M${x} ${q.H}V${q.H-h+r}a${r} ${r} 0 0 1 ${r} ${-r}H${x+an-r}a${r} ${r} 0 0 1 ${r} ${r}V${q.H}Z" fill="${q.c}"/>`})}
+ o+=`<text class="f" x="${m}" y="72" text-anchor="middle">${n} horas</text><text x="${m}" y="90" text-anchor="middle">${w>560?'sin un solo viaje':'sin viajes'}</text><text class="f" x="${m}" y="${P[1].T+14}" text-anchor="middle">${N(D.nochekm,0)} km</text>`;
+ G.forEach((g,i)=>{if(g.h%(w>560?6:12)==0)o+=`<text x="${L+(i+.5)*bw}" y="${P[1].H+20}" text-anchor="middle">${g.h==0?'00:00':String(g.h).padStart(2,'0')+':00'}</text>`;if(g.h==12)o+=`<text x="${L+(i+.5)*bw}" y="${P[1].H+38}" text-anchor="middle">${g.d}</text>`;
+  o+=`<rect tabindex="0" x="${L+i*bw}" y="${P[0].T}" width="${bw}" height="${P[1].H-P[0].T}" fill="transparent" data-t="${g.d}, ${String(g.h).padStart(2,'0')}:00<br>Viajes anotados: ${g.v}<br>Recorrido: ${N(g.km,0)} km"/>`});s.innerHTML=o;tips(c,tip)}
+const tabla=(id,cab,fs)=>$(id).innerHTML='<table><tr>'+cab.map((c,i)=>`<th class="${i?'n':''}">${c}</th>`).join('')+'</tr>'+fs.map(f=>'<tr>'+f.map((c,i)=>`<td class="${i?'n':''}">${c}</td>`).join('')+'</tr>').join('')+'</table>';
+tabla('#t1',['Carga real (t)','Viajes','Promedio real','Anota'],B.map(b=>[b.banda,N(b.viajes,0),N(b.real),N(b.reportado)]));
+tabla('#t2',['Pala','Viajes','Anota','Carga real'],D.palas.map(p=>[p.pala,N(p.viajes,0),N(p.reportado),N(p.real)]));
+tabla('#t3',['Medida y tramo','Camión','Viajes','Efecto por 10 t','Intervalo 95%'],D.prueba.map(p=>[p.medida+', '+p.tramo,p.camion,N(p.n,0),S(p.efecto),S(p.bajo)+' a '+S(p.alto)]));
+tabla('#t4',['Carga real (t)','A cota 745 o más','A más bajos'],D.histo.map((g,i)=>[i?g.desde+' a '+(g.desde+10):'Menos de 120',g.alto,g.bajo]));
+tabla('#t5',['Hora','Viajes anotados','Kilómetros'],D.noche.map(g=>[g.d+', '+String(g.h).padStart(2,'0')+':00',g.v,N(g.km,0)]));
+function todo(){mover();pico();dibujar2();histo();undia();noche();bosque('#g3','combustible');bosque('#g4','velocidad')}
+$('#r').oninput=mover;let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;todo()}});todo();
+</script>
+</body>
+</html>
